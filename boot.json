@@ -1,0 +1,36 @@
+{
+  "name": "FireproofedMoth",
+  "nickName": {
+    "en": "Fireproofed Moth",
+    "cn": "防火飞蛾"
+  },
+  "version": "0.1.0",
+  "styleFileList": [],
+  "scriptFileList": [],
+  "tweeFileList": [
+    "kylar-rep.twee"
+  ],
+  "imgFileList": [],
+  "additionFile": [
+    "readme.md"
+  ],
+  "addonPlugin": [
+    {
+      "modName": "maplebirch",
+      "addonName": "maplebirchAddon",
+      "modVersion": ">=5.6.2",
+      "params": {
+        "script": [
+          "patches.js",
+          "kylar-rep.js"
+        ]
+      }
+    }
+  ],
+  "dependenceInfo": [
+    {
+      "modName": "maplebirch",
+      "version": ">=5.6.2"
+    }
+  ]
+}
