@@ -1,0 +1,31 @@
+:: kylar-rep [widget]
+<<widget "kylarRepNotice">>
+	<<if V.kylarReputation and V.kylarReputation.pending gt 0>>
+		<span class="gold"><<= setup.kylarRepText(V.kylarReputation.pending)>></span>
+		<br><br>
+		<<set V.kylarReputation.pending to 0>>
+	<</if>>
+<</widget>>
+
+:: kylar-rep-options [widget]
+<<widget "kylarRepOptions">>
+<<if $kylarReputation is undefined>><<set $kylarReputation to {}>><</if>>
+<<if $kylarReputation.repMin is undefined>><<set $kylarReputation.repMin to 240>><</if>>
+<<if $kylarReputation.rageMax is undefined>><<set $kylarReputation.rageMax to 60>><</if>>
+<details open>
+	<summary class='settingsHeader options'><span class='gold'><<lanSwitch 'Fireproofed Moth' '防火飞蛾'>></span></summary>
+	<div class='settingsGrid'>
+		<div class='settingsToggleItem maplebirch-relationcount-slider'><label>
+			<span class='gold'><<lanSwitch 'School status threshold' '学校声望门槛'>></span>
+			<<numberslider '$kylarReputation.repMin' $kylarReputation.repMin 0 400 10>>
+		</label></div>
+		<div class='settingsToggleItem maplebirch-relationcount-slider'><label>
+			<span class='gold'><<lanSwitch 'Jealousy cap' '嫉妒上限'>></span>
+			<<numberslider '$kylarReputation.rageMax' $kylarReputation.rageMax 0 100 5>>
+		</label></div>
+		<div class='settingsToggleItemWide'>
+			<span class='teal'><<lanSwitch 'Changes take effect at the next 00:00 settlement. Settings are stored in the current save.' '改动会在下一次 0:00 结算时生效；设置保存在当前存档中。'>></span>
+		</div>
+	</div>
+</details><hr>
+<</widget>>
