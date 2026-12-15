@@ -26,8 +26,8 @@
           expected: 1
         },
         {
-          src: '<<set $kylarbed to 0>><<status -10>>',
-          to: '<<set $kylarbed to 0>>' + guard + '<<status -10>>' + close,
+          srcmatch: new RegExp('(<<(?:set \\$kylarbed to 0|unset \\$kylarbed)>>)<<status -10>>'),
+          to: '$1' + guard + '<<status -10>>' + close,
           expected: 1
         }
       ],
@@ -291,14 +291,13 @@
       const language = manager && manager.getLanguageManager && manager.getLanguageManager();
       const main = language && language.mainLanguage;
       if (typeof main === 'string' && main) return main.toLowerCase().indexOf('zh') === 0;
+      const utils = manager && manager.getModUtils && manager.getModUtils();
+      const mods = utils && utils.getModListNameNoAlias && utils.getModListNameNoAlias();
+      if (Array.isArray(mods)) return mods.includes('ModI18N');
     } catch (error) {
-      // fall through to the framework language
+      // fall through
     }
-    try {
-      return maplebirch.Language === 'CN';
-    } catch (error) {
-      return false;
-    }
+    return false;
   }
 
   const exam = window.KylarRepPatches.locationPassage['English Exam'];
@@ -314,5 +313,31 @@
       to: '<<set $pronoun to C.npc.Kylar.pronoun>>Kylar walks tentatively towards <<his>> exam result, then',
       expected: 1
     });
+  }
+
+  // 0.5.13.8 Halloween pumpkin carving contest: when Kylar announces the PC as
+  // their partner the audience whispers and the PC loses 3 Status. Suppress the
+  // penalty and its indicator as well. The passage does not exist before
+  // 0.5.13.8, so only register the patch when it is present.
+  function passageExists(name) {
+    try {
+      const manager = window.modSC2DataManager;
+      const info = manager && manager.getSC2DataInfoAfterPatch && manager.getSC2DataInfoAfterPatch();
+      const map = info && info.passageDataItems && info.passageDataItems.map;
+      if (map && typeof map.has === 'function') return map.has(name);
+    } catch (error) {
+      // fall through
+    }
+    return true;
+  }
+
+  if (passageExists('Park Pumpkin Competition Kylar 3')) {
+    window.KylarRepPatches.locationPassage['Park Pumpkin Competition Kylar 3'] = [
+      {
+        src: '<<llcool>><<ggstress>><<status -3>>',
+        to: guard + '<<llcool>>' + close + '<<ggstress>>' + guard + '<<status -3>>' + close,
+        expected: 1
+      }
+    ];
   }
 })();
