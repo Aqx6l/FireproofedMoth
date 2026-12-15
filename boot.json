@@ -4,7 +4,7 @@
     "en": "Fireproofed Moth",
     "cn": "防火飞蛾"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "styleFileList": [],
   "scriptFileList": [],
   "tweeFileList": [
@@ -34,4 +34,3 @@
     }
   ]
 }
-
