@@ -1,6 +1,6 @@
 # 防火飞蛾？！（Fireproofed Moth）
 
-基于秋枫白桦框架实现（要求>=5.6.7），适配版本0.5.12.13及以上<br>
+基于[秋枫白桦框架](https://github.com/MaplebirchLeaf/SCML-DOL-maplebirchFramework)实现（要求>=5.6.7），适配版本0.5.12.13及以上<br>
 一个满足条件后让玩家与凯拉尔互动不再--声望的小mod。妈妈再也不用担心我攻略凯拉尔的时候被全校唾弃啦！<br>
 使用了deepseek harness。感谢鱼...<br>
 
