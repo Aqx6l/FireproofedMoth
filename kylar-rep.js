@@ -180,7 +180,7 @@
     ensureState(save.V);
   });
 
-  maplebirch.dynamic.regTimeEvent('onDay', 'kylarRep:settle', {
+  maplebirch.dynamic.Time.add('onDay', 'kylarRep:settle', {
     action: settle,
     exact: true
   });
